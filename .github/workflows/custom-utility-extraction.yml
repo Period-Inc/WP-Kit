@@ -1,0 +1,30 @@
+name: Custom Utility extraction verification
+on:
+  pull_request:
+    paths:
+      - 'packages/custom-utility-php/**'
+      - '.github/workflows/custom-utility-extraction.yml'
+  push:
+    branches: ['feature/extract-custom-utility-php']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - working-directory: packages/custom-utility-php
+        run: |
+          find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/smoke.php
+          composer validate --no-check-publish
+          composer install --no-interaction --prefer-dist
+          composer test
