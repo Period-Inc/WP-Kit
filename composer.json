@@ -8,7 +8,14 @@
       "Period\\WpKit\\": "src/"
     }
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/Period-Labs/Prime-Kit"
+    }
+  ],
   "require": {
+    "period/prime-kit": "0.1.0",
     "symfony/dom-crawler": "^8.0",
     "symfony/css-selector": "^8.0",
     "masterminds/html5": "^2.10",
