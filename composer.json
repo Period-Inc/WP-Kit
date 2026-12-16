@@ -6,7 +6,10 @@
   "autoload": {
     "psr-4": {
       "Period\\WpKit\\": "src/"
-    }
+    },
+    "files": [
+      "src/Support/prime-kit-aliases.php"
+    ]
   },
   "repositories": [
     {
