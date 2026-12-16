@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- `Support\ArgsResolver` / `ArrayUtil` / `ImageUtil` / `TemplateFormatter` / `Value` の実装を `period/prime-kit` 0.1.0（MIT）へ移し、旧クラス名は alias として維持。呼び出し方と動作は変更なし。`get_class()` と `static::class` は `Period\PrimeKit\...` を返す。`bootstrap.php` や各ファイルを直接読み込む場合は、先に Composer の `vendor/autoload.php` の読み込みが必要
+
 ## [1.0.0] - 2026-05-05
 
 ### Added
